@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Mausam Ka Haal</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+  <main class="app">
+    <header class="app-header">
+      <div class="brand">
+        <svg class="logo" viewBox="0 0 24 24" aria-hidden="true">
+          <defs></defs>
+          <path d="M12 2a7 7 0 0 0-7 7c0 3.866 3.134 7 7 7s7-3.134 7-7A7 7 0 0 0 12 2z" fill="currentColor" />
+        </svg>
+        <h1>Mausam Ka Haal</h1>
+      </div>
+
+      <div class="controls">
+        <button id="themeToggle" title="Toggle theme">🌗</button>
+      </div>
+    </header>
+
+    <section class="search-area glass">
+      <div class="search-left">
+        <h2>Check the weather</h2>
+        <p class="muted">Type a city name or use your current location.</p>
+
+        <div class="search-row">
+          <input id="cityInput" type="text" placeholder="e.g., London, New York, Mumbai" />
+          <button id="searchBtn" class="btn">Search</button>
+          <button id="locBtn" class="btn alt" title="Use your device location">Use my location</button>
+        </div>
+
+        <div id="error" class="error" aria-live="polite"></div>
+      </div>
+
+      <div id="currentCard" class="current-card hidden">
+        <div class="current-top">
+          <div class="left">
+            <h3 id="cityName">City, Country</h3>
+            <div id="localTime" class="muted small">—</div>
+          </div>
+          <div class="right">
+            <img id="weatherIcon" src="" alt="" />
+            <div class="temp" id="temp">--°</div>
+          </div>
+        </div>
+
+        <div class="current-bottom">
+          <div id="description" class="muted">Description</div>
+          <div class="meta">
+            <div>Feels: <span id="feels">--°</span></div>
+            <div>Humidity: <span id="humidity">--%</span></div>
+            <div>Wind: <span id="wind">-- m/s</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="forecastSection" class="forecast-area glass hidden">
+      <h3>5-day forecast</h3>
+      <div id="forecastList" class="forecast-list"></div>
+    </section>
+
+    <footer class="foot muted">
+      Built with ♥ • Data from OpenWeatherMap • <span id="updatedAt">—</span>
+    </footer>
+  </main>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
